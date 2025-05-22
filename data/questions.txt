@@ -1,0 +1,30 @@
+SL:What is a class in object-oriented programming?
+SL:What is an object?
+SL:Define a method (function) in a class.
+SL:Explain what an attribute (field) is.
+SL:What does encapsulation mean?
+SL:What is the purpose of a constructor?
+SL:Describe what a package is in Java.
+SL:What is a default access modifier?
+SL:What is the difference between public and private?
+SL:How do you instantiate an object in Java?
+TA:Explain the concept of inheritance and its benefits.
+TA:Describe the difference between method overloading and overriding.
+TA:What is polymorphism and how is it implemented in Java?
+TA:Explain abstraction with an example involving shapes.
+TA:How do interfaces differ from abstract classes in Java?
+TA:hat is a static method and when would you use it?
+TA:Describe how exception handling works in Java with try-catch.
+TA:What is the role of the 'this' keyword in constructors?
+TA:Explain association vs aggregation vs composition in UML.
+TA:How does garbage collection work in Java?
+PROF:Explain the SOLID principles in object-oriented design.
+PROF:What is the dependency inversion principle? Give an example.
+PROF:Describe the factory and singleton design patterns.
+PROF:Explain the Java memory model and the happen-before relationship.
+PROF:What is reflection and when should it be used cautiously?
+PROF:Discuss the visitor and observer design patterns.
+PROF:How does method dispatch work in the presence of multiple inheritance in C++?
+PROF:Explain covariance and contravariance in generics.
+PROF:What are the pitfalls of using shallow vs deep cloning?
+PROF:How do you implement a thread-safe singleton in Java?

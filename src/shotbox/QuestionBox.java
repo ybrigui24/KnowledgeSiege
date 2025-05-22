@@ -1,4 +1,4 @@
-package game;
+package shotbox;
 
 public class QuestionBox extends ShotBox {
 	

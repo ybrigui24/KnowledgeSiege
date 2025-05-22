@@ -1,0 +1,30 @@
+SL:A class is a blueprint for creating objects in OOP.
+SL:An object is an instance of a class containing data and behavior.
+SL:Encapsulation means bundling data and methods that operate on the data.
+SL:A constructor initializes a new object when it is created.
+SL:A method defines behavior for objects of a class.
+SL:An attribute (field) holds object data.
+SL:The public modifier allows access from any class.
+SL:The private modifier restricts access to within the class.
+SL:The default modifier allows access within the same package.
+SL:A package organizes related classes and interfaces.
+TA:Inheritance lets a subclass reuse code from its superclass.
+TA:Polymorphism enables one interface to represent multiple types.
+TA:An interface can declare methods without implementation.
+TA:Abstract classes can include both abstract and concrete methods.
+TA:Static methods belong to the class, not instances.
+TA:try-catch blocks handle exceptions during runtime.
+TA:The 'this' keyword refers to the current object instance.
+TA:Composition implies ownership while aggregation does not.
+TA:Overloading methods have the same name but different parameters.
+TA:Java's garbage collector frees memory by removing unused objects.
+PROF:SOLID stands for Single responsibility, Open-closed, Liskov substitution, Interface segregation, Dependency inversion.
+PROF:The factory pattern decouples object creation from usage.
+PROF:The singleton pattern ensures only one instance of a class exists.
+PROF:Reflection allows inspection and modification of classes at runtime but breaks encapsulation.
+PROF:The visitor pattern separates algorithms from object structures.
+PROF:The observer pattern implements event-driven communication between objects.
+PROF:Covariance and contravariance control subtyping in generic types.
+PROF:Deep cloning duplicates nested objects while shallow cloning copies only references.
+PROF:The Java memory model defines how threads interact through memory and the happen-before guarantee.
+PROF:Thread-safe singletons use double-checked locking with volatile variables.

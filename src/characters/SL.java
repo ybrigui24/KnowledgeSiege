@@ -1,7 +1,9 @@
-package game;
+package characters;
 
 import java.util.HashSet;
 import java.util.Random;
+
+import game.Constants;
 
 
 
@@ -10,13 +12,12 @@ public class SL extends Keeper{
 	
 	private static final int BOX_DAMAGE = 5;
 	private static final int BOX_POINTS = 10;
-    private static final int WIDTH  = 40;
-    private static final int HEIGHT = 20;
+    
     private static final Random RNG = new Random();
 
-    public SL(int startX, int startY, int speed) {
+    public SL(int startX, int startY, int speed, String image) {
         
-    	super(startX, startY, speed);
+    	super(startX, startY, speed, image);
     
     
     

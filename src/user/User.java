@@ -1,4 +1,4 @@
-package game;
+package user;
 
 
 import java.util.ArrayList;
@@ -9,13 +9,15 @@ public class User {
 	private String username;
     private String password;
     private int highScore;
+    private int avatarNumber;
     private List<GameSession> sessions = new ArrayList<>();
 
     
-    public User(String username, String password) {
+    public User(String username, String password, int avatarNumber) {
         
     	this.username = username;
         this.password = password;
+        this.avatarNumber= avatarNumber;
         this.highScore = 0;
     
     }
@@ -34,8 +36,17 @@ public class User {
     	
     }
     
+    
 
-    public void setHighScore(int highScore) {
+    public int getAvatarNumber() {
+		return avatarNumber;
+	}
+
+	public void setAvatarNumber(int avatarNumber) {
+		this.avatarNumber = avatarNumber;
+	}
+
+	public void setHighScore(int highScore) {
         
     	if (highScore > this.highScore) {
             this.highScore = highScore;

@@ -1,0 +1,168 @@
+package user;
+
+
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Formatter;
+import java.util.List;
+import java.util.Scanner;
+
+
+
+public abstract class UserUtil {
+    
+    
+    
+    
+    public static List<User> loadUser() { 
+        
+        
+        List<User> users = new ArrayList<>();
+        
+        try (Scanner input = new Scanner(Paths.get("data/users.txt"));) {
+            
+            
+            
+            
+            
+            while (input.hasNext()) {
+                
+                String[] userData = input.nextLine().split(":");
+                
+                String username = userData[0];
+                int    avatarNumber   = Integer.parseInt(userData[1]);
+                String password = userData[2];
+                int    highScore = Integer.parseInt(userData[3]);
+                
+                User user = new User(username, password, avatarNumber);
+                
+                
+                user.setHighScore(highScore);
+                
+                if (userData.length > 4) {
+                    
+                    for (int i = 4; i + 2 < userData.length; i += 3) {
+                        
+                        int sessionNumber = Integer.parseInt(userData[i]);
+                        int levelReached  = Integer.parseInt(userData[i+1]);
+                        int finalScore    = Integer.parseInt(userData[i+2]);
+                        
+                        GameSession gameSession = new GameSession(levelReached, finalScore, sessionNumber);
+                        
+                        user.addSession(gameSession);
+                        
+                    }
+                    
+                }
+                
+                users.add(user);
+            }
+            
+            
+        } catch (IOException e) {
+        	System.out.println("here");
+            return users;
+        }
+        return users;
+        
+        
+        
+    }
+    
+    public static void registerUser(User user) {
+        
+        
+        
+        try {
+            
+            FileOutputStream file = new FileOutputStream("data/users.txt", true);
+            
+            Formatter output = new Formatter(file);
+            
+            output.format(user.getUsername() + ":" + user.getAvatarNumber() + ":" + user.getPassword() + ":" + "0" + "\n");
+            
+            output.close();
+            
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
+        
+        
+        
+    }
+    
+    public static void saveUserProgress(User user) {
+        
+        
+        String newFileText = "";
+        
+        try (Scanner input = new Scanner(Paths.get("data/users.txt"));) {
+            
+            
+            
+            while (input.hasNext()) {
+                
+                String line = input.nextLine();
+                
+                if (!line.contains(user.getUsername())) {
+                    
+                    newFileText += line + "\n";
+    
+                } else {
+                    
+                    
+                    
+                    if (!user.getSessions().isEmpty()) {
+                        
+                        String previousSessions = "";
+                        
+                        for (GameSession gameSession : user.getSessions()) {
+                            
+                            previousSessions += gameSession.getSessionNumber() + ":" + gameSession.getLevelReached() + ":" + gameSession.getFinalScore();
+                            
+                        }
+                        
+                        newFileText += (user.getUsername() + ":" + user.getAvatarNumber() + ":" + user.getPassword() + ":" + user.getHighScore() + ":" + previousSessions + "\n");
+                        
+                    } else {
+                        
+                        newFileText += (user.getUsername() + ":" + user.getAvatarNumber() + ":" + user.getPassword() + ":" + user.getHighScore() + "\n");
+                        
+                    }
+                    
+                    
+                    
+                }
+                
+            }
+            
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+        
+        try (Formatter output = new Formatter("data/users.txt")) {
+            
+            
+            output.format(newFileText);
+            
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+        }
+    
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+
+}

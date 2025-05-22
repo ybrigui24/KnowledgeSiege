@@ -1,6 +1,11 @@
-package game;
+package shotbox;
 
-public class ShotBox implements Movable, Drawable {
+import game.Collidable;
+import game.Constants;
+import game.Drawable;
+import game.Movable;
+
+public class ShotBox implements Movable, Drawable, Collidable {
 	
 	
 	protected int x;
@@ -29,7 +34,26 @@ public class ShotBox implements Movable, Drawable {
     	this.y = Math.min(Constants.SCREEN_HEIGHT - HEIGHT, y + speed);
     }
 	
-	
+    public  int getHeight () {
+    	
+    	return HEIGHT;
+    }
+    
+    public  int getWidth () {
+    	
+    	return WIDTH;
+    }
+
+	public int getX() {
+		return x;
+	}
+
+	public int getY() {
+		return y;
+	}
+    
+    
+
 	
 	
 	

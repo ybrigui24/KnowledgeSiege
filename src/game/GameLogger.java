@@ -11,7 +11,7 @@ public abstract class GameLogger {
 	
 	private Path users = Paths.get("data/users.txt");
 	
-	public void log (String msg) {
+	public static void log (String msg) {
 		
 		
 		

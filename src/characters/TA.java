@@ -1,7 +1,9 @@
-package game;
+package characters;
 
 import java.util.HashSet;
 import java.util.Random;
+
+import game.Constants;
 
 public class TA extends Keeper{
 	
@@ -9,12 +11,11 @@ public class TA extends Keeper{
 	private static final int BOX_POINTS = 20;
 	
 	
-    private static final int WIDTH  = 40;
-    private static final int HEIGHT = 20;
+    
     private static final Random RNG = new Random();
 
-    public TA(int startX, int startY, int speed) {
-        super(startX, startY, speed);
+    public TA(int startX, int startY, int speed, String image) {
+        super(startX, startY, speed, image);
     }
 	
     public void move(Player player) {

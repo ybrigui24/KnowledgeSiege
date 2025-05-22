@@ -1,21 +1,22 @@
-package game;
+package characters;
 
 import java.util.HashSet;
 import java.util.Random;
+
+import game.Constants;
 
 public class Prof extends Keeper{
 	
 	
 	private static final int BOX_DAMAGE = 20;
 	private static final int BOX_POINTS = 30;
-    private static final int WIDTH  = 40;
-    private static final int HEIGHT = 20;
+    
     private static final Random RNG = new Random();
     
     
 
-    public Prof(int startX, int startY, int speed) {
-        super(startX, startY, speed);
+    public Prof(int startX, int startY, int speed, String image) {
+        super(startX, startY, speed, image);
     }
 
     public void move(Player player) {
