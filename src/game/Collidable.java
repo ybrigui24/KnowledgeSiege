@@ -1,5 +1,9 @@
 package game;
 
+/**
+ * interface for things that can collide
+ */
+
 public interface Collidable {
 	
 	  public int getX();

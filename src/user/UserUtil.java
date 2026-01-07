@@ -9,14 +9,24 @@ import java.util.Formatter;
 import java.util.List;
 import java.util.Scanner;
 
+import game.InvalidUsernameException;
 
 
+
+/**
+ * an abstract utility class that reads/writes in the users.txt file in order to: register user, find user, save user progress, and load all users.
+ */
 public abstract class UserUtil {
     
     
     
     
-    public static List<User> loadUser() { 
+    /**
+     * @return list of users
+     * 
+     * returns a list of all users by reading data in users.txt.
+     */
+    public static List<User> loadUsers() { 
         
         
         List<User> users = new ArrayList<>();
@@ -64,13 +74,19 @@ public abstract class UserUtil {
         } catch (IOException e) {
         	System.out.println("here");
             return users;
-        }
+        } catch (InvalidUsernameException e) {
+			
+		}
         return users;
         
         
         
     }
     
+    /**
+     * @param user
+     * appends a new user's info to the users.txt file.
+     */
     public static void registerUser(User user) {
         
         
@@ -93,6 +109,10 @@ public abstract class UserUtil {
         
     }
     
+    /**
+     * @param user
+     * rewrites users.txt after updating the line containing user's info.
+     */
     public static void saveUserProgress(User user) {
         
         
@@ -106,7 +126,7 @@ public abstract class UserUtil {
                 
                 String line = input.nextLine();
                 
-                if (!line.contains(user.getUsername())) {
+                if (!line.startsWith(user.getUsername() + ":")) {
                     
                     newFileText += line + "\n";
     
@@ -120,7 +140,7 @@ public abstract class UserUtil {
                         
                         for (GameSession gameSession : user.getSessions()) {
                             
-                            previousSessions += gameSession.getSessionNumber() + ":" + gameSession.getLevelReached() + ":" + gameSession.getFinalScore();
+                            previousSessions += gameSession.getSessionNumber() + ":" + gameSession.getLevelReached() + ":" + gameSession.getFinalScore() + ":";
                             
                         }
                         
@@ -151,6 +171,32 @@ public abstract class UserUtil {
             System.err.println(e.getMessage());
         }
     
+    }
+    
+    /**
+     * @param username
+     * @return user
+     * return a single user given his username String.
+     */
+    public static User loadUser(String username) {
+    	
+    	for(User user : loadUsers()) {
+    		
+    		if (user.getUsername().equals(username)) {
+    			
+    			return user;
+    			
+    		} 
+    		
+    		
+    		
+    	} 
+    	
+    	return null;
+    	
+    	
+    	
+    	
     }
     
     

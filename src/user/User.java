@@ -4,6 +4,11 @@ package user;
 import java.util.ArrayList;
 import java.util.List;
 
+import game.InvalidUsernameException;
+
+/**
+ * : a class representing the users playing the game containing their passwords, highscores and game sessions.
+ */
 public class User {
 	
 	private String username;
@@ -13,7 +18,11 @@ public class User {
     private List<GameSession> sessions = new ArrayList<>();
 
     
-    public User(String username, String password, int avatarNumber) {
+    public User(String username, String password, int avatarNumber) throws InvalidUsernameException {
+    	
+    	if (username.contains(" ") | username.contains(":")) {
+    		throw new InvalidUsernameException();
+    	}
         
     	this.username = username;
         this.password = password;

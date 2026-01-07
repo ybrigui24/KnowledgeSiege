@@ -1,27 +1,49 @@
 package shotbox;
 
+import java.awt.Graphics;
+
+import characters.Keeper;
+import characters.SL;
+import characters.TA;
 import game.Collidable;
 import game.Constants;
 import game.Drawable;
 import game.Movable;
 
-public class ShotBox implements Movable, Drawable, Collidable {
+/**
+ * an abstract class representing the boxes keepers shoot onto the player.
+ */
+public abstract class ShotBox implements Movable, Drawable, Collidable {
 	
 	
 	protected int x;
 	protected int y;
 	protected int speed;
     protected String text;
-    protected static final int WIDTH  = 30;
-    protected static final int HEIGHT = 30;
+    protected Keeper keeper;
+    protected static final int WIDTH  = 50;
+    protected static final int HEIGHT = 50;
+    
 
-    public ShotBox(int startX, int startY, int speed, String text) {
+    public ShotBox(Keeper keeper, String text) {
        
     	
-    	this.x = startX;
-        this.y = startY;
-        this.speed = speed;
+    	this.x = keeper.getX();
+        this.y = keeper.getY();
+        
+        
+        
         this.text = text;
+        this.keeper = keeper;
+        
+        if (keeper instanceof SL) {
+        	speed = 15;
+        } else if (keeper instanceof TA) {
+        	speed = 25;
+        	
+        } else {
+        	speed = 35;
+        }
     }
 
     public String getText() {
@@ -31,7 +53,7 @@ public class ShotBox implements Movable, Drawable, Collidable {
    
     public void move() {
         
-    	this.y = Math.min(Constants.SCREEN_HEIGHT - HEIGHT, y + speed);
+    	this.y = y + speed;
     }
 	
     public  int getHeight () {
@@ -51,6 +73,16 @@ public class ShotBox implements Movable, Drawable, Collidable {
 	public int getY() {
 		return y;
 	}
+
+	public Keeper getKeeper() {
+		return keeper;
+	}
+
+	public void draw(Graphics g) {}
+	
+	
+	
+	
     
     
 

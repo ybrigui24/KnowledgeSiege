@@ -1,1 +1,17 @@
-/bin/
+# ===== Eclipse =====
+bin/
+.settings/
+.classpath
+.project
+
+# ===== macOS junk =====
+.DS_Store
+
+# ===== Logs =====
+*.log
+data/log.txt
+
+# ===== Optional: Java artifacts =====
+*.class
+*.jar
+

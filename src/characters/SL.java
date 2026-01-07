@@ -1,32 +1,40 @@
 package characters;
 
+import java.security.SecureRandom;
 import java.util.HashSet;
 import java.util.Random;
+
 
 import game.Constants;
 
 
 
+/**
+ * class representing Sls
+ */
 public class SL extends Keeper{
 	
+	private int speed = Constants.SL_SPEED;
 	
-	private static final int BOX_DAMAGE = 5;
-	private static final int BOX_POINTS = 10;
     
-    private static final Random RNG = new Random();
+    private static final SecureRandom RNG = new SecureRandom();
 
-    public SL(int startX, int startY, int speed, String image) {
+    public SL(int startX, int startY, String image) {
         
-    	super(startX, startY, speed, image);
-    
+    	super(startX, startY, image);
+
+
     
     
     }
 	
 	
-	public void move() {
+	public void move(Player player) {
 		
-		int moveVector = RNG.nextInt(-1 , 2) * speed;
+		
+		
+		
+		int moveVector = RNG.nextInt(-2, 3) * speed;
 		
 		this.x = Math.max(0, Math.min(Constants.SCREEN_WIDTH-WIDTH, this.x + moveVector));
 		

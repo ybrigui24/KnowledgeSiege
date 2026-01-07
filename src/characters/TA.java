@@ -1,21 +1,28 @@
 package characters;
 
+import java.security.SecureRandom;
 import java.util.HashSet;
 import java.util.Random;
 
 import game.Constants;
 
+
+/**
+ * class representing Tas
+ */
 public class TA extends Keeper{
 	
-	private static final int BOX_DAMAGE = 10;
-	private static final int BOX_POINTS = 20;
+	
 	
 	
     
-    private static final Random RNG = new Random();
+    private static final SecureRandom RNG = new SecureRandom();
+    
+    private int speed = Constants.TA_SPEED;
+    
 
-    public TA(int startX, int startY, int speed, String image) {
-        super(startX, startY, speed, image);
+    public TA(int startX, int startY, String image) {
+        super(startX, startY, image);
     }
 	
     public void move(Player player) {

@@ -1,11 +1,17 @@
 package game;
 
 import java.nio.file.Files;
+
 import java.nio.file.Paths;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+
+
+/**
+ * an abstract utility class responsible for loading the questions and info from their respective test files giving them as a list through different methods.
+ */
 public abstract class ContentLoader {
     
 	
