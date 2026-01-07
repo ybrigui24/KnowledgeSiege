@@ -3,7 +3,7 @@
 Java-based educational game built with Eclipse.
 
 ## 📄 Project Report
-👉 [Download the full project report (PDF)](docs/ybrigui24t.pdf)
+👉 [Download the full project report (PDF)](docs/ybrigui24.pdf)
 
 ## ▶️ How to Run
 1. Open the project in Eclipse
